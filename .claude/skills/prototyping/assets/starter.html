@@ -1,0 +1,269 @@
+<title>Feature Prototype</title>
+<!-- Starter for the prototyping skill. Tokens: see references/design-tokens.md; replace the neutral palette below with your own. Rename the title, then replace SCREENS, SCENARIOS and BEHAVIOURS. -->
+<meta name="claude:viewport-fit-sides" content="cover">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+/* Neutral placeholder theme. Swap the colours and font for your own design tokens. darkMode follows the system theme and an optional data-theme attribute. */
+tailwind.config = {
+  darkMode: ['variant', ['@media (prefers-color-scheme: dark) { &:not(:where([data-theme=light], [data-theme=light] *)) }', '&:where([data-theme=dark], [data-theme=dark] *)']],
+  theme: {
+    extend: {
+      spacing: { 11: '2.75rem', 18: '4.5rem' },
+      borderRadius: { '4xl': '2rem' },
+      fontSize: { smplus: '0.925rem' },
+      fontFamily: { ui: ['system-ui', '-apple-system', 'Segoe UI', 'Helvetica', 'Arial', 'sans-serif'] }
+    },
+    colors: ({ colors }) => ({
+      transparent: 'transparent', current: 'currentColor', white: '#fefefe',
+      neutral: { ...colors.neutral, 150: '#ededed', 250: '#dcdcdc', 750: '#333', 850: '#1e1e1e' },
+      brand: { DEFAULT: '#2563eb', dark: '#1d4ed8', light: '#93c5fd' },
+      accent: '#f59e0b',
+      green: { DEFAULT: '#059669', dark: '#0f766e' },
+      red: { DEFAULT: '#dc2626', dark: '#991b1b' },
+      gray: '#78716c', cyan: '#0891b2', blue: '#2563eb',
+      yellow: { DEFAULT: '#eab308', contrasty: '#ca8a04' },
+      orange: { DEFAULT: '#f97316', contrasty: '#c2410c' },
+      menu: { dark: '#1f2937', contrasty: '#111827' }
+    })
+  }
+}
+</script>
+<style>
+:root{color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+.spinner i{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner i{animation:none}}
+</style>
+<style type="text/tailwindcss">
+/* Semantic colour helpers that flip for dark mode and high contrast */
+@layer components {
+  .text-0 { @apply text-white dark:text-neutral-900; }
+  .text-300 { @apply text-neutral-300 contrast-more:text-neutral-600 dark:text-neutral-700 dark:contrast-more:text-neutral-200; }
+  .text-400 { @apply text-neutral-400 contrast-more:text-neutral-700 dark:text-neutral-600 dark:contrast-more:text-neutral-150; }
+  .text-500 { @apply text-neutral-500 contrast-more:text-neutral-700 dark:text-neutral-500 dark:contrast-more:text-neutral-150; }
+  .text-600 { @apply text-neutral-600 contrast-more:text-neutral-800 dark:text-neutral-400 dark:contrast-more:text-neutral-100; }
+  .text-700 { @apply text-neutral-700 contrast-more:text-neutral-900 dark:text-neutral-300 dark:contrast-more:text-white; }
+  .text-800 { @apply text-neutral-800 contrast-more:text-neutral-900 dark:text-neutral-200 dark:contrast-more:text-white; }
+  .text-brand { @apply text-brand dark:text-brand-light; }
+  .bg-0 { @apply bg-white dark:bg-neutral-900; }
+  .bg-50 { @apply bg-neutral-50 contrast-more:bg-white dark:bg-neutral-850 dark:contrast-more:bg-neutral-900; }
+  .bg-100 { @apply bg-neutral-100 contrast-more:bg-neutral-200 dark:bg-neutral-800; }
+  .bg-150 { @apply bg-neutral-150 contrast-more:bg-neutral-200 dark:bg-neutral-750 dark:contrast-more:bg-neutral-800; }
+  .bg-brand { @apply bg-brand dark:bg-brand-light; }
+  .bg-400 { @apply bg-neutral-400 contrast-more:bg-neutral-600 dark:bg-neutral-600 dark:contrast-more:bg-neutral-200; }
+  .border-200 { @apply border-neutral-200 contrast-more:border-neutral-600 dark:border-neutral-700 dark:contrast-more:border-neutral-100; }
+  .border-300 { @apply border-neutral-300 contrast-more:border-neutral-600 dark:border-neutral-600 dark:contrast-more:border-neutral-200; }
+  .border-400 { @apply border-neutral-400 contrast-more:border-neutral-700 dark:border-neutral-500 dark:contrast-more:border-neutral-300; }
+  .border-brand { @apply border-brand dark:border-brand-light; }
+}
+/* Prototype component classes: box, button, tag, field, table, note */
+@layer components {
+  body { @apply font-ui text-700 bg-0 text-base leading-snug; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  a, .link { @apply text-brand hover:text-accent transition-colors font-bold cursor-pointer bg-transparent border-0 p-0; }
+  .menubar { @apply bg-menu-dark text-white flex flex-wrap gap-6 items-center min-h-[3.5rem] py-2; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); }
+  .menubar b { @apply text-xl font-bold tracking-wide; }
+  .menubar span { @apply text-neutral-200 font-bold; }
+  .menubar span.on { @apply text-white border-b-2 border-accent; }
+  .proto { @apply bg-accent/15 text-800 text-sm py-1.5 border-b border-300; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); }
+  .wrap { @apply grid gap-6 max-w-[1280px] mx-auto pt-6 pb-16 grid-cols-1 min-[960px]:grid-cols-[minmax(0,1fr)_280px]; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); }
+  .rail { @apply flex flex-col gap-6 max-[959px]:order-first; }
+  main { @apply min-w-0 flex flex-col gap-8; }
+  .crumb { @apply text-500 text-smplus uppercase tracking-wider; }
+  .crumb strong { @apply block mt-1 text-4xl normal-case tracking-normal text-800 font-normal; }
+  .stepper { @apply flex flex-wrap gap-2 list-none m-0 p-0; }
+  .stepper li { @apply h-8 px-3 inline-flex items-center rounded-lg border border-300 text-500 font-bold text-sm uppercase tracking-wide bg-0; }
+  .stepper li.done { @apply text-green border-green; }
+  .stepper li.on { @apply bg-brand border-brand text-0; }
+  .box { @apply min-w-0 border border-300 rounded-2xl bg-0 overflow-hidden; }
+  .box > header { @apply min-h-[4rem] pl-6 pr-4 py-2 flex flex-wrap gap-3 justify-between items-center bg-150 border-b border-300; }
+  .box > header h2 { @apply text-2xl font-normal text-800 m-0 flex gap-3 items-center; }
+  .box .sec { @apply px-6 py-3 flex flex-col gap-3; }
+  .box .sec + .sec { @apply border-t border-300 border-dotted; }
+  .box > footer { @apply px-6 py-3 flex flex-wrap gap-3 justify-between items-center bg-150 border-t border-300; }
+  .hbtns, .row { @apply flex flex-wrap gap-3 items-center; }
+  .fgrid { @apply grid gap-x-6 gap-y-1 grid-cols-[repeat(auto-fit,minmax(180px,1fr))]; }
+  .field { @apply flex flex-col pb-3 min-w-0; }
+  .field label, .field .lbl { @apply min-h-10 flex flex-wrap items-center gap-1 uppercase text-800 text-smplus leading-4 tracking-wider; }
+  .field .hint, .hint { @apply text-sm text-500 mt-1; }
+  input[type=text], input[type=date], select, textarea { @apply w-full h-11 px-3 bg-0 border border-300 rounded-lg transition-colors focus:outline-none focus:border-brand; }
+  textarea { @apply h-auto min-h-[5rem] py-2 font-mono text-sm; }
+  :focus-visible { @apply outline outline-1 outline-brand outline-offset-2; }
+  .btn { @apply inline-flex items-center gap-2 h-11 pl-3 pr-4 text-base rounded-xl font-bold leading-4 border shadow bg-0 border-300 text-brand transition-all cursor-pointer hover:border-accent hover:text-accent active:shadow-inner; }
+  .btn.primary { @apply border-2 bg-brand border-brand text-0 hover:bg-accent hover:border-accent hover:text-0; }
+  .btn.danger { @apply text-red; }
+  .btn[disabled] { @apply bg-100 text-400 border-300 cursor-not-allowed shadow-none hover:text-400 hover:border-300 pointer-events-none; }
+  .btn svg { @apply w-4 h-4; }
+  .tag { @apply inline-flex items-center gap-1 uppercase font-bold tracking-wide rounded-lg px-3 py-1 text-base text-white bg-400 leading-5 whitespace-nowrap; }
+  .tag.ok { @apply bg-green; }
+  .tag.warn { @apply bg-orange; }
+  .tag.bad { @apply bg-red; }
+  .tag.dim { @apply px-2 h-6 text-sm bg-transparent border border-400 text-600; }
+  .new { @apply inline-flex items-center h-5 px-1.5 rounded-md bg-accent text-white text-xs font-bold uppercase tracking-wider align-middle; }
+  .seg { @apply inline-flex relative border border-300 bg-0 rounded-lg p-1 gap-1; }
+  .seg button { @apply h-9 px-4 rounded bg-transparent border-0 font-bold text-600 cursor-pointer hover:text-accent; }
+  .seg button.on { @apply bg-brand text-0 hover:text-0; }
+  .seg button[disabled] { @apply opacity-50 cursor-not-allowed; }
+  .drop { @apply flex flex-wrap gap-3 justify-between items-center min-h-[3.5rem] px-3 py-2 rounded-lg border border-300 border-dashed bg-50; }
+  .drop.has { @apply border-solid border-green; }
+  .drop.off { @apply opacity-50; }
+  .tbl-wrap { @apply overflow-x-auto; }
+  table { @apply w-full border-collapse tabular-nums; }
+  th { @apply text-left uppercase tracking-wider text-sm text-600 font-bold px-3 py-3 border-b border-300 first:pl-6; }
+  td { @apply px-3 py-3 border-b border-200 align-middle first:pl-6; }
+  td.num, th.num { @apply text-right whitespace-nowrap; }
+  tr.off td { @apply text-400 line-through; }
+  tr.sys td { @apply text-500 italic; }
+  tfoot td { @apply font-bold border-b-0 bg-50; }
+  .cb { @apply flex gap-2 items-center cursor-pointer; }
+  .cb input { @apply w-4 h-4 accent-[#2563eb]; }
+  .cbgrid { @apply grid gap-x-6 gap-y-2 grid-cols-[repeat(auto-fill,minmax(240px,1fr))]; }
+  .note { @apply flex flex-col gap-1 rounded-xl px-3 py-2 text-600 border border-400 border-dotted; }
+  .note b { @apply text-800; }
+  .note.ok { @apply border-solid border-green; }
+  .note.ok b { @apply text-green; }
+  .note.warn { @apply border-solid border-orange; }
+  .note.warn b { @apply text-orange-contrasty dark:text-orange; }
+  .note.bad { @apply border-solid border-red; }
+  .note.bad b, .note.bad li { @apply text-red; }
+  .note ul { @apply mt-1 pl-5 list-disc; }
+  .sum { @apply text-2xl font-bold tabular-nums text-800; }
+  .muted { @apply text-500; }
+  .small { @apply text-sm; }
+  .err { @apply text-red font-bold; }
+  .spinner { @apply flex flex-col items-center gap-3 py-12 px-4 text-500; }
+  .spinner i { @apply w-8 h-8 rounded-full border-4 border-300 border-t-brand; }
+  .pdf { @apply bg-white text-neutral-800 border border-300 m-4 p-8 text-sm max-w-[720px]; }
+  .pdf h3 { @apply m-0 text-xl text-brand-dark font-bold; }
+  .pdf th, .pdf td { @apply text-neutral-800 border-neutral-300; }
+  .pdf .tot td { @apply border-0 py-1; }
+  .pdf .tot tr:last-child td { @apply font-bold border-t-2 border-neutral-800; }
+  .rail h3 { @apply m-0 text-sm uppercase tracking-wider text-600 font-bold; }
+  .rail .btn { @apply w-full justify-start text-left h-auto min-h-[2.75rem] py-2; }
+  .rail p { @apply m-0 text-sm text-500; }
+  .ac { @apply list-none m-0 p-0 flex flex-col gap-1.5 text-sm; }
+  .ac li { @apply flex gap-2 items-start; }
+  .ac li::before { content:""; @apply flex-none w-2.5 h-2.5 rounded-full mt-1 border-2 border-400; }
+  .ac li.seen::before { @apply bg-green border-green; }
+  .toasts { @apply fixed z-30 flex flex-col gap-2; right:calc(16px + env(safe-area-inset-right,0px)); bottom:calc(16px + env(safe-area-inset-bottom,0px)); max-width:min(380px,calc(100vw - 32px)); }
+  .toast { @apply bg-menu-contrasty text-white rounded-xl px-3 py-2 text-sm shadow-lg; }
+  .toast small { @apply block text-xs uppercase tracking-wider text-neutral-300; }
+  .scrim { @apply fixed inset-0 z-40 flex items-center justify-center p-4 bg-neutral-900/50; }
+  .dialog { @apply bg-0 rounded-2xl max-w-md w-full shadow-xl border border-300 overflow-hidden; }
+  .dialog .sec { @apply p-6; }
+  .dialog h3 { @apply m-0 mb-2 text-2xl font-normal text-800; }
+  .flash { @apply rounded-xl px-4 py-3 border-2 border-green text-800 font-bold; }
+}
+</style>
+
+<div class="menubar"><b>Example App</b><span>Section</span><span class="on">Records</span><span>Settings</span></div>
+<div class="proto">Prototype for ISSUE-ID · illustrative data · not production, nothing is saved or sent</div>
+
+<div class="wrap">
+  <main id="app"></main>
+  <aside class="rail" id="rail"></aside>
+</div>
+<div class="toasts" id="toasts"></div>
+<div id="modal"></div>
+
+<script>
+(function(){
+// ---------- helpers ----------
+const fmt = n => (n<0?"−":"") + "$" + Math.abs(n).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});
+const int = n => n.toLocaleString("en-IE");
+const ICON = {
+  plus:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10"/></svg>',
+  eye:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z"/><circle cx="8" cy="8" r="2"/></svg>',
+  trash:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h10M6 4V2h4v2M4 4l1 10h6l1-10"/></svg>',
+  refresh:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 3v4H9M3 13V9h4"/><path d="M12.5 7A5 5 0 0 0 4 4.5M3.5 9A5 5 0 0 0 12 11.5"/></svg>',
+  send:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8l12-6-4 12-2-5z"/></svg>'
+};
+function toast(title, body){
+  const el=document.createElement("div"); el.className="toast"; el.innerHTML=`<small>${title}</small>${body}`;
+  document.getElementById("toasts").appendChild(el); setTimeout(()=>el.remove(),5200);
+}
+// In-page confirmation: the Artifact viewer suppresses alert/confirm/prompt.
+function dialog(title, body, okLabel, onOk){
+  const m=document.getElementById("modal");
+  m.innerHTML=`<div class="scrim" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="dialog"><div class="sec"><h3 id="dlg-t">${title}</h3><div class="muted">${body}</div></div><footer style="display:flex;justify-content:flex-end;gap:8px;padding:12px 18px"><button class="btn" id="dlg-c">Cancel</button><button class="btn primary" id="dlg-o">${okLabel}</button></footer></div></div>`;
+  document.getElementById("dlg-c").onclick=()=>{m.innerHTML="";render();};
+  document.getElementById("dlg-o").onclick=()=>{m.innerHTML="";onOk();render();};
+  document.getElementById("dlg-o").focus();
+}
+
+// ---------- replace: acceptance criteria shown in the checklist ----------
+const BEHAVIOURS = [
+  ["default","Default state shows the new behaviour"],
+  ["block","Blocking rule explains what is missing"],
+  ["allow","Action works once the rule is met"]
+];
+const SEEN = new Set();
+const mark = k => SEEN.add(k);
+
+// ---------- replace: state ----------
+let S;
+function fresh(){ return { screen:"first", ready:false }; }
+S = fresh();
+
+// ---------- replace: screens (mirror today's staff_web pages; badge changes with <span class="new">New</span>) ----------
+const STEPS = ["First page","Second page"];
+function stepper(){ const i={first:0,second:1}[S.screen]; return `<ol class="stepper">${STEPS.map((s,n)=>`<li class="${n<i?"done":n===i?"on":""}">${n+1} ${s}</li>`).join("")}</ol>`; }
+function crumb(t){ return `<div class="crumb">Section › Records<strong>${t}</strong></div>`; }
+const SCREENS = {
+  first: () => `${crumb("Example page")}${stepper()}
+    <section class="box"><header><h2>Details</h2><span class="tag warn">Validated</span></header>
+      <div class="sec"><div class="fgrid">
+        <div class="field"><span class="lbl">Customer</span>Example customer</div>
+        <div class="field"><label for="f-a">Amount</label><input type="text" id="f-a" value="100.00"></div>
+      </div></div>
+      <div class="sec"><label class="cb"><input type="checkbox" id="f-ready" data-act="ready" ${S.ready?"checked":""}> Requirement met <span class="new">New</span></label></div>
+      <footer><span></span><button class="btn primary" data-act="go" data-k="second">Continue</button></footer>
+    </section>`,
+  second: () => `${crumb("Send")}${stepper()}
+    <section class="box"><header><h2>Before sending <span class="new">New</span></h2>${S.ready?'<span class="tag ok">Ready</span>':'<span class="tag bad">Blocked</span>'}</header>
+      <div class="sec">${S.ready?'<div class="note ok"><b>All checks pass</b><span>Example success message.</span></div>':'<div class="note bad" role="alert"><b>Sending is blocked</b><ul><li>Example reason with count and amount</li></ul></div>'}</div>
+      <footer><button class="link" data-act="go" data-k="first">Back</button><button class="btn primary" data-act="send" ${S.ready?"":"disabled"}>${ICON.send} Send</button></footer>
+    </section>`
+};
+
+// ---------- replace: scenarios (one per acceptance criterion / edge case) ----------
+const SCENARIOS = [
+  ["start","1. Start", ()=>{}],
+  ["blocked","2. Blocked case", ()=>{ S.screen="second"; mark("block"); }],
+  ["ready","3. Ready to send", ()=>{ S.screen="second"; S.ready=true; }]
+];
+function scenario(k){ S=fresh(); const sc=SCENARIOS.find(x=>x[0]===k); sc&&sc[2](); mark("default"); render(); window.scrollTo({top:0}); }
+
+function rail(){
+  return `<section class="box"><div class="sec"><h3>Scenarios</h3>
+      ${SCENARIOS.map(([k,l])=>`<button class="btn" data-act="scn" data-k="${k}">${l}</button>`).join("")}
+      <p>Each scenario jumps to a prepared state. Everything stays clickable from there.</p>
+      <button class="btn danger" data-act="resetall">${ICON.refresh} Reset prototype</button>
+      <p>Clears all changes and the behaviours checklist.</p></div></section>
+    <section class="box"><div class="sec"><h3>Behaviours seen</h3>
+      <ul class="ac">${BEHAVIOURS.map(([k,t])=>`<li class="${SEEN.has(k)?"seen":""}">${t}</li>`).join("")}</ul></div></section>`;
+}
+function render(){
+  document.getElementById("app").innerHTML = SCREENS[S.screen]();
+  document.getElementById("rail").innerHTML = rail();
+}
+
+document.addEventListener("click", e=>{
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  const a=b.dataset.act, k=b.dataset.k;
+  if(b.tagName==="BUTTON") e.preventDefault();
+  switch(a){
+    case "ready": S.ready=b.checked; break;
+    case "go": if(k==="second"&&!S.ready) mark("block"); S.screen=k; break;
+    case "send": dialog("Send this record?","Example confirmation built into the page.","Send",()=>{ mark("allow"); toast("Sent","Example success toast"); }); return;
+    case "scn": scenario(k); return;
+    case "resetall": SEEN.clear(); document.getElementById("toasts").innerHTML=""; document.getElementById("modal").innerHTML=""; S=fresh(); toast("Reset","Prototype cleared."); break;
+  }
+  render();
+});
+document.addEventListener("submit", e=>e.preventDefault());
+render();
+})();
+</script>

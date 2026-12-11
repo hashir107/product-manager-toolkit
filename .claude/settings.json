@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(~/.aws/credentials)",
+      "Read(~/.ssh/**)",
+      "Bash(op *)",
+      "Bash(*security find-generic-password*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__{{DB_MCP}}__query",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/.claude/hooks/db_readonly_guard.py\"; [ -f \"$f\" ] && exec python3 \"$f\"; echo \"database guard not found; blocking query (fail closed)\" >&2; exit 2"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__{{DB_MCP}}__query",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/.claude/hooks/db_query_log.py\"; [ -f \"$f\" ] && exec python3 \"$f\"; echo \"query log hook not found; query not logged\" >&2; exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+# Never commit secrets, private runs or generated artifacts
+.env
+.env.*
+*.pem
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.DS_Store
+private-runs/
+pm-private-runs/
+*.zip
+.claude/settings.local.json
+CLAUDE.local.md
+# Org-specific terms for the leaks check (never commit)
+.leakwords
