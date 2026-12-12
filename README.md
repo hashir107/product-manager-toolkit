@@ -1,5 +1,7 @@
 # Product Manager Toolkit
 
+[![validate](https://github.com/hashir107/product-manager-toolkit/actions/workflows/validate.yml/badge.svg)](https://github.com/hashir107/product-manager-toolkit/actions/workflows/validate.yml)
+
 An open-source working setup for an **investigative product manager** using [Claude Code](https://claude.com/claude-code): evidence-labelled investigations, a layered knowledge base, issue drafting, clickable prototypes and feature testing. All of it is plain markdown, small Python scripts and hooks, so you can read it, fork it and change it.
 
 It contains **no company data**. It is the method, extracted from a real working setup, with the domain left for you to fill in.
