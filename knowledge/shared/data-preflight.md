@@ -10,7 +10,7 @@ status: current
 
 # Data Preflight: Capture Freshness Before Evidence
 
-Run this once at the start of every investigation that queries a database, and put the result in the finding's "Observation time/window" and "Limitations" fields ([evidence guide](../evidence-guide.md)). Every query is also recorded automatically (SQL, time, row count, never rows) by the [query log hook](../../.claude/hooks/db_query_log.py). The snippets below are PostgreSQL; adapt them to your engine.
+Run this once at the start of every investigation that queries a database, and put the result in the finding's "Observation time/window" and "Limitations" fields ([evidence guide](../evidence-guide.md)). Every query is also recorded automatically (SQL, time, row count, never rows) in the query log by the [query log hook](../../.claude/hooks/db_query_log.py): a private directory in solo mode, `knowledge/query-log/` in team mode. The snippets below are PostgreSQL; adapt them to your engine.
 
 Record your own first run here as a dated note (a **Verified observation**) the first time you connect: database, user, read-only state, timeout, whether it is a physical or logical replica, and measured lag.
 

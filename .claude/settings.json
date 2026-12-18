@@ -21,6 +21,15 @@
             "command": "f=\"$CLAUDE_PROJECT_DIR/.claude/hooks/db_readonly_guard.py\"; [ -f \"$f\" ] && exec python3 \"$f\"; echo \"database guard not found; blocking query (fail closed)\" >&2; exit 2"
           }
         ]
+      },
+      {
+        "matcher": "mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/.claude/hooks/external_write_ask.py\"; [ -f \"$f\" ] && exec python3 \"$f\"; exit 0"
+          }
+        ]
       }
     ],
     "PostToolUse": [

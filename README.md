@@ -28,7 +28,8 @@ Read the one-page version: [docs/methodology.md](docs/methodology.md).
 | `feature-testing` | [.claude/skills/feature-testing](.claude/skills/feature-testing/SKILL.md) | Scenario matrix, synthetic data, one approved request per step, outcomes verified in the UI, report template |
 | `knowledge-curation` | [.claude/skills/knowledge-curation](.claude/skills/knowledge-curation/SKILL.md) | Files findings in the right place with labels and metadata; never creates evidence |
 | `evidence-investigator` | [.claude/agents](.claude/agents/evidence-investigator.md) | Read-only subagent for bounded evidence gathering |
-| Database hooks | [.claude/hooks](.claude/hooks/) | Deny non-read-only SQL and unbounded audit-log scans; log every query (never rows) to a private directory. Optional |
+| Database hooks | [.claude/hooks](.claude/hooks/) | Deny non-read-only SQL and unbounded audit-log scans; log every query (never rows), privately or in a shared repo folder. Optional |
+| Approval hook | [.claude/hooks/external_write_ask.py](.claude/hooks/external_write_ask.py) | Makes any write to chat, tracker, mail or docs tools ask first, whatever the connector id is |
 | Validator | [scripts/](scripts/) | Checks links, front-matter, secret patterns, rule phrases, hook tests, and (optionally) org-specific leak words; reports stale notes and initiatives |
 | Domain skill template | [templates/domain-skill](templates/domain-skill/SKILL.md) | Skeleton for your own repeatable investigations |
 | Worked example | [examples/](examples/README.md) | One fictional case through the whole loop |
@@ -49,6 +50,7 @@ Then follow [docs/adapting.md](docs/adapting.md): write your brief, connect only
 ## Guardrails
 
 - Database access is read-only; a hook enforces it as a second fence, and every query is logged (SQL, time, row count).
+- Writes to chat, tracker, mail and docs tools ask for approval through a hook that matches tool names, so it works on any machine.
 - Secret patterns (keys, tokens, signed URLs, credentialed URIs, emails) are scanned before commits; `.env*` and credential files are denied in settings.
 - Raw artifacts stay out of the repo; only redacted summaries enter `knowledge/`.
 - No schedules, replays or integrations run without a separate, explicit decision.

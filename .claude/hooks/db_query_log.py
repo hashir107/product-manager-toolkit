@@ -6,7 +6,10 @@ Records the SQL exactly as executed, UTC and local-time (PM_TIMEZONE) timestamps
 truncation flag and error state. Result rows are NEVER stored. The log lives in a
 private directory outside the repository:
 
-    ${PM_PRIVATE_RUNS_DIR:-~/pm-private-runs}/<YYYY-MM-DD local>/queries.jsonl
+    ${PM_QUERY_LOG_DIR:-${PM_PRIVATE_RUNS_DIR:-~/pm-private-runs}}/<YYYY-MM-DD local>/queries.jsonl
+
+Solo mode (default): the private directory above. Team mode: set PM_QUERY_LOG_DIR to a
+`knowledge/query-log` folder in a PRIVATE repo so every finding's SQL is shared and reviewable.
 
 Directory mode 0700, file mode 0600. The hook never blocks or alters the tool call:
 it always exits 0, and logging failures are reported on stderr only.
@@ -82,7 +85,6 @@ def build_record(payload, now=None):
         "tool_name": payload.get("tool_name"),
         "session_id": payload.get("session_id"),
         "tool_use_id": payload.get("tool_use_id"),
-        "cwd": payload.get("cwd"),
         "sql": sql,
         "sql_sha256": hashlib.sha256(sql.encode()).hexdigest() if isinstance(sql, str) else None,
         "max_rows": tool_input.get("max_rows"),
@@ -93,7 +95,7 @@ def build_record(payload, now=None):
 
 def log_path(now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
-    base = Path(os.environ.get("PM_PRIVATE_RUNS_DIR", "~/pm-private-runs")).expanduser()
+    base = Path(os.environ.get("PM_QUERY_LOG_DIR") or os.environ.get("PM_PRIVATE_RUNS_DIR", "~/pm-private-runs")).expanduser()
     return base / now.astimezone(LOCAL_TZ).strftime("%Y-%m-%d") / "queries.jsonl"
 
 

@@ -46,7 +46,7 @@ One row per scenario: name, precondition data, request, expected response, expec
 - Before each scenario: snapshot every affected record (state, links, counters).
 - Send exactly one request (API script or UI click). Concurrency tests: fire in parallel from one shell.
 - After: snapshot again and compare. Never mark pass from the HTTP code alone.
-- Log in-flight, response and verified result to `~/pm-private-runs/<date>/<feature>/journal.jsonl`.
+- Log in-flight, response and verified result to `~/pm-private-runs/<date>/<feature>/journal.jsonl` (journals hold raw responses, so they stay outside the repo even in team mode).
 - On an unexpected failure: confirm nothing changed, find the cause (code, config), then ask before retrying.
 
 ### 6. Compare entry points

@@ -21,7 +21,7 @@ The brief above is loaded every session. Start each request from it, then follow
 ## Investigation Order
 0. Read the context layer first: the matching initiative and topic pages tell you what is known, when it was observed, and what to revalidate.
 1. Consult relevant knowledge and inspect applicable code/schema. Record the inspected commit.
-2. Collect operational evidence from the database first: the `{{DB_MCP}}` read-only connection, narrowly filtered queries and statement timeouts. Start with the [data preflight](knowledge/shared/data-preflight.md) and record query time and replication freshness; unknown lag limits negative findings. Project hooks deny non-read-only SQL and unbounded audit-log reads, and log every query (SQL, UTC/local time, row count; never rows) to `~/pm-private-runs/<date>/queries.jsonl`. Cite that log when reporting SQL as executed. If the database is unavailable, say so and record the limitation; do not substitute another credential path.
+2. Collect operational evidence from the database first: the `{{DB_MCP}}` read-only connection, narrowly filtered queries and statement timeouts. Start with the [data preflight](knowledge/shared/data-preflight.md) and record query time and replication freshness; unknown lag limits negative findings. Project hooks deny non-read-only SQL and unbounded audit-log reads, and log every query (SQL, UTC/local time, row count; never rows) to the query log (`~/pm-private-runs/<date>/queries.jsonl`, or `knowledge/query-log/<date>/queries.jsonl` in team mode). Cite that log when reporting SQL as executed. If the database is unavailable, say so and record the limitation; do not substitute another credential path.
 3. Use browser evidence only to fill gaps the database cannot answer (transcript bodies, original documents, UI behavior). Record database failures or freshness limits before falling back.
 4. Source and browser fallback do not authorize external changes, new access permissions or bypassing access protections.
 
@@ -31,6 +31,7 @@ The brief above is loaded every session. Start each request from it, then follow
 - Never silently substitute real business data or documents. Label approved synthetic/mismatched test data and keep it out of production procedures.
 - Do not retry uncertain external submissions automatically; first establish whether the prior attempt succeeded.
 - Check actual execution capability, environment and authorization before offering a replay or correction. A recovery note or prior approval does not establish present access or authorize a new execution.
+- Drafts of messages and issues are not approvals, evidence or decisions; sending or filing one needs fresh approval of the exact content and destination (see `templates/drafts-README.md`).
 - Do not change source repositories you only read from. Changes go to the engineering team as tracker issues or drafts.
 
 ## Access and Secrets
