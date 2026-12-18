@@ -1,11 +1,13 @@
 # Context brief (loaded every session)
 
-This page holds pointers only, never evidence. Read the linked page before answering, and revalidate any operational state before acting on it. Update it when an initiative starts or finishes, or when a new topic needs a routing row. Keep it under 80 lines and without front-matter.
+This page holds pointers only, never evidence. Read the linked page before answering, and revalidate any operational state before acting on it. Last curated YYYY-MM-DD. Update it (and the date) when an initiative starts or finishes, or when a new topic needs a routing row. Keep it under 80 lines and without front-matter.
 
-**{{ORG}}:** one or two sentences on what the business does, who the customers are and what the product team is responsible for. Maps: [glossary](glossary.md) · [entities & ID patterns](entities.md) · [stakeholders](stakeholders.md) · [decisions](../decisions.md) · [initiatives board](../initiatives/README.md) · [knowledge index](../index.md).
+**{{ORG}}:** one or two sentences on what the business does, who the customers are and what the product team is responsible for. Maps: [glossary](glossary.md) · [entities & ID patterns](entities.md) · [stakeholders](stakeholders.md) · [ways of working](ways-of-working.md) · [decisions](../decisions.md) · [initiatives board](../initiatives/README.md) · [knowledge index](../index.md).
 
 ## Now (active initiatives)
 _(none yet. One line per initiative: name linked to its page, then stage and the single most important next step.)_
+
+Closed or parked (one line, with the date): initiatives that left Now, linked to their page, so readers do not wonder where they went.
 
 ## Routing: request signal → read first
 | Signal | Read first | Skill |

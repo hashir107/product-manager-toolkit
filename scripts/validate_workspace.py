@@ -45,6 +45,11 @@ SECRET_PATTERNS = {
     "email": r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[a-z]{2,}\b",
     "phone": r"(?<![\w-])\+\d{2}[\s\d]{9,}\b",
 }
+# Query logs hold SQL as executed, so the organisation's own addresses in literals are expected; others are not.
+# Set PM_ORG_EMAIL_DOMAIN (e.g. example.com) to allow that domain inside knowledge/query-log/ only.
+ORG_DOMAIN = os.environ.get("PM_ORG_EMAIL_DOMAIN", "").strip().lower()
+QUERY_LOG_EMAIL = (r"\b[A-Za-z0-9._%+-]+@(?![A-Za-z0-9.-]*" + re.escape(ORG_DOMAIN) + r"\b)[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[a-z]{2,}\b"
+                   if ORG_DOMAIN else None)
 # (pattern name, path glob) pairs that are known benign; keep this list short and reviewed.
 SECRET_ALLOW = [
     ("onepassword_ref", "scripts/validate_workspace.py"),  # the pattern definition itself
@@ -91,7 +96,7 @@ def check_tests():
     with tempfile.TemporaryDirectory() as fake_home:
         env = {"PATH": "/usr/bin:/bin", "HOME": fake_home, "AWS_CONFIG_FILE": "/dev/null",
                "AWS_SHARED_CREDENTIALS_FILE": "/dev/null", "AWS_EC2_METADATA_DISABLED": "true",
-               "PYTHONDONTWRITEBYTECODE": "1", "PM_PRIVATE_RUNS_DIR": fake_home}
+               "PYTHONDONTWRITEBYTECODE": "1", "PM_PRIVATE_RUNS_DIR": fake_home, "PM_QUERY_LOG_DIR": fake_home}
         for cwd, args in TEST_DIRS:
             proc = subprocess.run([sys.executable, "-B", "-m", "unittest", *args], cwd=cwd, env=env,
                                   capture_output=True, text=True)
@@ -248,6 +253,8 @@ def check_secrets(paths=None):
         except (UnicodeDecodeError, OSError):
             continue
         for name, pattern in SECRET_PATTERNS.items():
+            if name == "email" and QUERY_LOG_EMAIL and rel.startswith("knowledge/query-log/"):
+                pattern = QUERY_LOG_EMAIL
             if any(name == n and Path(rel).match(g) for n, g in SECRET_ALLOW):
                 continue
             for lineno, line in enumerate(text.splitlines(), 1):

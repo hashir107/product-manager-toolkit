@@ -18,4 +18,8 @@ _(empty)_
 | _(none yet)_ | | |
 
 ## Done
-_(none yet; move a page here by setting `board: done` and `stage: done`)_
+| Initiative | Closed | Note |
+|---|---|---|
+| _(example)_ [Weekly digest default](../../examples/acme-digest/initiative.md) | 2000-02-01 | Shipped; one-sentence outcome |
+
+Move a page here by setting `board: done` and `stage: done`, and remove it from the brief's Now list. Keep each Now row's next step to one sentence.

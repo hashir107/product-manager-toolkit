@@ -36,6 +36,10 @@ Ask before building when not already settled:
 - Never use alert, confirm or prompt: embedded viewers suppress them. Build confirmation dialogs into the page.
 - Keep logic honest: compute blocks and totals from state, so the demo behaves consistently when reviewers click off-script.
 
+### Companions and decision changes
+- If the feature has an API or file output, add a mock API draft ([references/mock-api-template.md](references/mock-api-template.md)) and a sample of the output next to the prototype. Synthetic values only.
+- When a decision changes the behaviour (for example, one report per record instead of per group), re-cut the prototype, name the decision that superseded the earlier choice in the initiative's Artifacts, and update the companions and the issue's acceptance criteria to match.
+
 ## 4. Verify before publishing
 1. Syntax-check every inline script with node (`new Function(...)`) after each edit.
 2. Open the file in a browser. After editing, **re-navigate** to the file path; `location.reload()` can replay a stale snapshot.

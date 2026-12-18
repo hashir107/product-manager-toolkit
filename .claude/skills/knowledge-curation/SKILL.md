@@ -11,7 +11,7 @@ Turn evidence that already exists into a durable, dated note. Curation never cre
 
 ## 1. Gather and classify
 1. Identify the source investigation: what was asked, which entities, which environment, and which date and time window (local time with UTC).
-2. Collect the evidence that was actually captured: query records from the private query log (`~/pm-private-runs/<date>/queries.jsonl`, quoting the SQL exactly as logged), code paths with commits, chat/tracker links, and document or transcript references. Never reconstruct SQL or results that were not captured. Write "SQL not retained" instead.
+2. Collect the evidence that was actually captured: query records from the query log (`~/pm-private-runs/<date>/queries.jsonl` in solo mode, `knowledge/query-log/<date>/queries.jsonl` in team mode; quote the SQL exactly as logged and cite the session id or `sql_sha256` prefix), code paths with commits, chat/tracker links, and document or transcript references. Never reconstruct SQL or results that were not captured. Write "SQL not retained" instead.
 3. Label every claim, not just the note, with exactly one of **Verified observation**, **Verified implementation**, **Approved requirement**, **Hypothesis/open question** ([evidence guide](../../../knowledge/evidence-guide.md)). "Historical" is a date qualifier, not a label. Requirements are not shipped behaviour.
 4. When findings come from an earlier curated note or chat, say that the prior investigation reported the verification. Do not claim a new independent check.
 
@@ -33,8 +33,8 @@ Then follow the evidence note template in the evidence guide: question and impac
 Follow the write path of the context layer ([evidence guide](../../../knowledge/evidence-guide.md), "Context Layer"):
 1. **Initiative:** update the matching `knowledge/initiatives/<slug>.md`: `stage`, `last_touched`, Status, Decision log, Artifacts (new note, prototype, test plan, draft, tracker link), Open questions and Next step. Also update its row on `knowledge/initiatives/README.md`. If the work belongs to no page, add a Watching row, or create a page (`type: initiative`) once there is real work in flight.
 2. **Decisions:** when the owner or a stakeholder decided something, append `### D-<date> <name>` to `knowledge/decisions.md` (decision · who/source · applies to), newest first. Link to it from the topic page and the initiative. Never edit an old entry's meaning; add a new one that replaces it.
-3. **Brief:** update `knowledge/context/brief.md` only when an initiative entered or left Now, or when a new topic needs a routing row. Keep it under 80 lines, with pointers only.
-4. **Maps:** update `knowledge/context/{glossary,entities,stakeholders}.md` only for stable facts (a new term, table, ID pattern), with label and source.
+3. **Brief:** update `knowledge/context/brief.md` only when an initiative entered or left Now, or when a new topic needs a routing row. Keep it under 80 lines, with pointers only, and update its "Last curated" date. When an initiative closes, move it to the board's Done table and add it to the brief's "Closed or parked" line.
+4. **Maps:** update `knowledge/context/{glossary,entities,stakeholders,ways-of-working}.md` only for stable facts (a new term, table, ID pattern, role or working rule), with label and source.
 5. Shared business facts never go into auto-memory; memory is for personal working preferences only.
 
 ## 5. Validate and report

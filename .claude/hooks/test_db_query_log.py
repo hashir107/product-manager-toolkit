@@ -17,7 +17,7 @@ ROWS = [{"id": 1, "client_ref": "SECRET-ROW-VALUE"}, {"id": 2, "client_ref": "OT
 
 def payload(response):
     return {"tool_name": "mcp__example-db__query", "session_id": "s1", "tool_use_id": "t1",
-            "cwd": "/w", "tool_input": {"sql": "SELECT id FROM parcels WHERE id IN (1,2)", "max_rows": 10},
+            "tool_input": {"sql": "SELECT id FROM parcels WHERE id IN (1,2)", "max_rows": 10},
             "tool_response": response}
 
 
